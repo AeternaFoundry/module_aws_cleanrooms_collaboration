@@ -21,6 +21,10 @@ Optional:
         - account_id (required)
         - display_name (required)
         - member_abilities (required)
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -44,6 +48,11 @@ EOT
       display_name     = string
       member_abilities = list(string)
     })))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      update = optional(string)
+    }))
   }))
   # Note: 1 additional provider-side validator is enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
 }
